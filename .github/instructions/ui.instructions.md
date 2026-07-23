@@ -20,6 +20,14 @@ Refer to technology-specific instruction files:
 
 ## Core Principles
 
+### Comments & Documentation
+
+- Comment intent, invariants, and tradeoffs — not mechanics the code already makes obvious.
+- Remove or rewrite comments that merely paraphrase the next line or duplicate a function/component name.
+- Treat stale comments as bugs: update or delete them in the same change that updates the related code.
+- Prefer clear naming, semantic HTML, and small components over explanatory comments; add comments only when a future contributor would otherwise miss important context.
+- For UI code, reserve inline comments for non-obvious accessibility decisions, focus-management constraints, or other intentional UX tradeoffs.
+
 ### Testability
 
 - Every interactive element MUST include a `data-testid` attribute
