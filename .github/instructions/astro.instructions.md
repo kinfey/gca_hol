@@ -106,6 +106,27 @@ const game = await getGameById(getDatabase(), Number(id));
 
 There is no Svelte/React layer. When a page genuinely needs client behaviour, add a scoped Astro `<script>` using standard DOM APIs. Prefer native interactive elements (`<button>`, `<a href>`) so keyboard and focus behaviour come for free.
 
+## Component Contracts & Documentation
+
+- Every reusable component in `src/components/` should make its API self-explanatory by documenting its `Props` interface with a TSDoc/JSDoc block.
+- Document each prop with `@property`, especially when the prop drives rendering, accessibility text, or optional variants.
+- Keep the documentation focused on the contract the caller must satisfy; do not restate obvious HTML structure from the template body.
+- If a component has no props, do not add placeholder documentation just to satisfy the rule.
+
+```astro
+---
+/**
+ * Props for the GameCard component.
+ * @property game Fully hydrated game record to render.
+ * @property featured Whether to apply the featured visual treatment.
+ */
+interface Props {
+  game: Game;
+  featured?: boolean;
+}
+---
+```
+
 ## TypeScript
 
 - Use TypeScript for type-safe props
@@ -120,3 +141,4 @@ There is no Svelte/React layer. When a page genuinely needs client behaviour, ad
 - Minimize client-side JavaScript — the default is zero JS shipped
 - Import and use global CSS styles from layouts
 - Always include a `data-testid` on interactive elements (see `ui.instructions.md`)
+- Follow the shared comment philosophy from `ui.instructions.md`: explain intent or non-obvious decisions, not what the next line of Astro markup already says
